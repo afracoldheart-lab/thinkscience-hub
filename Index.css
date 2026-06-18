@@ -1,0 +1,285 @@
+/* ==========================================
+   1. GLOBAL FRAME RESET
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+html, body {
+    height: 100%;
+    background-color: #ffffff;
+    color: #2c3e50;
+}
+
+#root, .app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ==========================================
+   2. FIXED LIQUID WATER BANNER (OVERFLOW UNLOCKED!)
+   ========================================== */
+.green-banner {
+    background: rgba(224, 247, 236, 0.75); /* frosted mint glass tint */
+    position: sticky;
+    top: 0;
+    
+    /* THE FIX: Changed from hidden to visible so dropdown can hang outside the banner walls! */
+    overflow: visible !important; 
+    
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 4px 20px rgba(0, 135, 90, 0.04);
+    
+    padding: 35px 50px; /* Restored back to your preferred default banner height */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 9999; /* Forces parent banner to ride highest on screen */
+}
+
+/* THE WATER EFFECT SANDBOX: Isolate ripples here so we don't clip the dropdown */
+.header-water-sandbox {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Clips water internally without trapping your dropdown tray! */
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Water layer 1 simulation ripple */
+.header-water-sandbox::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(163, 247, 191, 0.3) 0%, transparent 60%);
+    border-radius: 43% 57% 41% 59% / 47% 43% 57% 53%;
+    animation: waterRippleShimmer 12s ease-in-out infinite alternate;
+}
+
+/* Water layer 2 deep refraction */
+.header-water-sandbox::after {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: -40%;
+    width: 180%;
+    height: 180%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.5) 0%, transparent 50%);
+    border-radius: 53% 47% 55% 45% / 42% 51% 49% 58%;
+    animation: waterRippleShimmer 8s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes waterRippleShimmer {
+    0% { transform: rotate(0deg) scale(0.95); border-radius: 43% 57% 41% 59% / 47% 43% 57% 53%; }
+    50% { transform: rotate(90deg) scale(1.05); border-radius: 55% 45% 58% 42% / 41% 54% 46% 59%; }
+    100% { transform: rotate(180deg) scale(0.95); border-radius: 41% 59% 45% 55% / 52% 41% 59% 48%; }
+}
+
+/* ==========================================
+   3. LOGO & CENTRAL SYSTEM GENERAL SEARCH
+   ========================================== */
+.brand-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 2;
+}
+
+.artistic-logo-emblem {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.artistic-logo-emblem::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2px solid #00875a;
+    border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%;
+    animation: spinLogoEmblem 6s linear infinite;
+}
+
+.artistic-logo-emblem::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #1a252c;
+    border-radius: 50%;
+}
+
+@keyframes spinLogoEmblem {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.logo-text-wrapper h1 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #1a252c;
+}
+
+.logo-text-wrapper h1 span {
+    color: #00875a;
+    font-weight: 400;
+}
+
+.general-search-bar {
+    width: 300px;
+    padding: 10px 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 135, 90, 0.4);
+    outline: none;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.9);
+    transition: all 0.25s ease;
+    z-index: 2;
+}
+
+.general-search-bar:focus {
+    width: 360px;
+    border-color: #00875a;
+    background: #ffffff;
+    box-shadow: 0 0 10px rgba(0, 135, 90, 0.2);
+}
+
+/* ==========================================
+   4. LINKS MENU & BULLETPROOF DROPDOWN WINDOW
+   ========================================== */
+.top-nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    list-style: none;
+    z-index: 2;
+}
+
+.nav-link {
+    color: #34495e;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.nav-link:hover {
+    background-color: rgba(0, 135, 90, 0.08);
+    color: #00875a;
+}
+
+.login-btn {
+    background-color: #00875a;
+    color: #ffffff !important;
+}
+
+.account-menu-container {
+    position: relative;
+    z-index: 5000;
+}
+
+.account-trigger-btn {
+    background-color: #1a252c;
+    color: #ffffff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* FLOATING WHITE DROPDOWN PANEL (CLEANLY LAYERED ON TOP OF EVERYTHING ELSE) */
+.account-dropdown-box {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    margin-top: 10px;
+    background-color: #ffffff; /* Solid White box window */
+    min-width: 200px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.18);
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    padding: 8px 0;
+    
+    /* Absolute overlay clearance safety tags */
+    z-index: 999999 !important;
+}
+
+.dropdown-username-header {
+    display: block;
+    padding: 8px 16px 12px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a252c; /* Clean Black text */
+    border-bottom: 1px solid #edf2f7;
+    text-transform: capitalize;
+}
+
+.dropdown-item-link {
+    display: block;
+    padding: 12px 16px;
+    color: #000000; /* Crisp Bold Solid Black text options choice */
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    width: 100%;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.dropdown-item-link:hover {
+    background-color: #f8fafc;
+    color: #00875a;
+}
+
+/* ==========================================
+   5. CENTRAL CONTENT VIEWS & FOOTER
+   ========================================== */
+.main-content {
+    flex: 1;
+    background-color: #ffffff; /* pure white body background */
+    padding: 50px 40px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.page-title {
+    font-size: 32px;
+    color: #1a252c;
+    margin-bottom: 20px;
+    border-bottom: 3px solid #00875a;
+    padding-bottom: 10px;
+}
+
+.black-footer {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    text-align: center;
+    padding: 25px 20px;
+    font-size: 14px;
+    border-top: 1px solid #333333;
+    margin-top: auto;
+}

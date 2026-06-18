@@ -1,0 +1,15 @@
+  <body>
+    <!-- Hidden SVG Matrix Engine to merge liquid spots together dynamically -->
+    <svg xmlns="http://w3.org" version="1.1" style="display:none;">
+      <defs>
+        <filter id="liquid-gooey-effect">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo" />
+          <feBlend in="SourceGraphic" in2="goo" />
+        </filter>
+      </defs>
+    </svg>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
